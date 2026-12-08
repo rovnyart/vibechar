@@ -3,6 +3,17 @@
 Notable changes to Vibechar. Versions follow Semantic Versioning; release notes
 are generated from Conventional Commits. Earlier `build-*` archives predate versioned releases.
 
+## [1.0.2](https://github.com/rovnyart/vibechar/releases/tag/v1.0.2) — 2026-12-08
+
+### Fixed
+
+- **terminal**: refresh saved files when reopening recovered tabs ([7659a83](https://github.com/rovnyart/vibechar/commit/7659a83b86f7ae381fd915075e66b89b7145c731))
+
+### Changed
+
+- record patch validation and hosted Mac capacity blocker ([ee1d655](https://github.com/rovnyart/vibechar/commit/ee1d655f51761e2ae1f23c7e921a05aec0e745f7))
+- record verified native window controls patch ([fa0f7ec](https://github.com/rovnyart/vibechar/commit/fa0f7eca6e34bbb515b9f0b1858cd4d975649a74))
+
 ## [1.0.1](https://github.com/rovnyart/vibechar/releases/tag/v1.0.1) — 2026-11-17
 
 ### Fixed
