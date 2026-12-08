@@ -1694,3 +1694,18 @@ the stapled ticket and Gatekeeper passed. The unauthenticated latest update feed
 returned 1.0.1 with its correct versioned download URL. The release contains the
 same six declared assets as 1.0.0. No local notarization credentials or unsigned
 fallback were used for publication.
+
+## Terminal explicit reopen — stale EOF fix
+
+Reproduced the reported 532-line file stopping at line 527: open a 527-line file,
+quit with a clean checkpoint, append five lines externally, and reopen the same
+path. Startup previously selected the recovered tab without reading its file;
+the document itself still had only 527 lines. The scroll bounds were correct for
+that stale document. The new PTY regression fails against the old release binary
+and passes after explicitly reopening clean files from disk.
+
+`scripts/test-reopen.py` checks LF/CRLF, both wrap modes, reaching line 532 with
+Down and the wheel, retaining other tabs, clamping a reversed selection after a
+file shrinks, and preserving unsaved recovered edits. Missing/invalid UTF-8 file
+reads leave the checkpoint byte-for-byte unchanged and never enter raw mode.
+Fixtures use temporary files and isolated recovery; no user session is opened.

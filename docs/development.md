@@ -133,6 +133,16 @@ Save and Save As reject known symlinks and read-only files. Failed or cancelled
 operations keep the current destination and edited text. Only a successful write
 attaches the new path; subsequent Ctrl+S uses it, and restart restores it.
 
+An explicit terminal open (`vc -t file.txt`, or `vc file.txt` on Linux) reuses the
+recovered tab for that path. If it has no unsaved edits, the client rereads the
+file from disk and clamps its saved selection to the current length. This avoids
+showing an old file snapshot after another process changes it. Unsaved recovered
+edits take priority, with a visible notice that the disk version was not loaded.
+A missing, unreadable or invalid UTF-8 file fails before entering raw mode and
+leaves recovery intact. Launching without a filename still restores the session
+as saved; this is not live file watching. Run `python3 scripts/test-reopen.py`
+after building the release terminal binary to exercise these cases in a PTY.
+
 Build and open the native development app:
 
 ```sh

@@ -9,6 +9,7 @@ bash scripts/cargo.sh clippy --workspace --all-targets --locked -- -D warnings
 bash scripts/cargo.sh test --workspace --locked
 bash scripts/cargo.sh build --release --workspace --locked
 python3 scripts/test-terminal.py
+python3 scripts/test-reopen.py
 python3 scripts/test-selection.py
 python3 scripts/test-find.py
 python3 scripts/test-tools.py

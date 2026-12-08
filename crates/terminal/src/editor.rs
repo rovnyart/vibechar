@@ -627,6 +627,29 @@ impl Editor {
         }
     }
 
+    /// An explicitly reopened, saved file must reflect disk, not an old checkpoint.
+    pub fn refresh_saved_file(&mut self) -> std::io::Result<()> {
+        let buffer = self.session.active();
+        if buffer.document.is_dirty() {
+            self.message = "Recovered unsaved changes · disk version not loaded".into();
+            return Ok(());
+        }
+        let Some(path) = buffer.path.as_ref() else {
+            return Ok(());
+        };
+        // Unlike opening a new path, a missing/unreadable recovered file must
+        // not replace its last known contents with an empty document.
+        let text = std::fs::read_to_string(path)?;
+        let buffer = self.session.active_mut();
+        buffer.document = Document::new(&text);
+        let length = buffer.document.len_chars();
+        buffer.selection.start = buffer.selection.start.min(length);
+        buffer.selection.end = buffer.selection.end.min(length);
+        buffer.selection_head = buffer.selection_head.map(|head| head.min(length));
+        self.restore_cursor();
+        Ok(())
+    }
+
     fn switch_buffer(&mut self, direction: isize) {
         self.remember_cursor();
         let count = self.session.buffers().len();

@@ -77,6 +77,7 @@ fn run() -> Result<(), Box<dyn Error>> {
             .position(|buffer| buffer.path.as_ref() == Some(&path));
         if let Some(index) = existing {
             editor.select_buffer(index);
+            editor.refresh_saved_file()?;
         } else {
             let text = files::load(&path)?;
             if resumed {
